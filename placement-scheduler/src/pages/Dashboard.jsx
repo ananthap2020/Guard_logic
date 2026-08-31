@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   getStats,
-  replanSchedule,
+  getRecentSchedule,
 } from "../services/api";
 import {
 
@@ -72,6 +72,14 @@ function Sidebar() {
         </a>
 
       <Link
+  to="/schedule"
+  className="nav-item"
+>
+  <CalendarDays size={18} />
+  Schedule
+</Link>
+
+     <Link
   to="/replanning"
   className="nav-item"
 >
@@ -79,29 +87,26 @@ function Sidebar() {
   Replanning
 </Link>
 
-        <a className="nav-item">
-          <Building2 size={18} />
-          Companies
-        </a>
+       <Link to="/companies" className="nav-item">
+  <Building2 size={18} />
+  Companies
+</Link>
 
-        <a className="nav-item">
-          <Users size={18} />
-          Students
-        </a>
+<Link to="/students" className="nav-item">
+  <Users size={18} />
+  Students
+</Link>
 
-        <a className="nav-item">
-          <DoorOpen size={18} />
-          Rooms
-        </a>
+<Link to="/rooms" className="nav-item">
+  <DoorOpen size={18} />
+  Rooms
+</Link>
 
         <div className="nav-section">
           INSIGHTS
         </div>
 
-        <a className="nav-item">
-          <RefreshCw size={18} />
-          Replanning
-        </a>
+       
       </nav>
 
       <div className="sidebar-footer">
@@ -121,28 +126,6 @@ function Sidebar() {
 }
 
 export default function Dashboard() {
-
- const handleReplan = async () => {
-  try {
-    await replanSchedule({
-      disruption_type: "company_delay",
-      company_name: "Microsoft",
-      delay_hours: 2,
-      panel_id: null,
-      student_name: null,
-      room_id: null,
-    });
-
-    alert("Schedule replanned successfully!");
-
-    // Reload dashboard data
-    window.location.reload();
-
-  } catch (error) {
-    console.error(error);
-    alert("Replanning failed");
-  }
-};
   const [stats, setStats] = useState(null);
   const [schedule, setSchedule] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -152,17 +135,10 @@ export default function Dashboard() {
     async function loadDashboard() {
       try {
         const [statsData, scheduleData] =
-          await Promise.all([
-            getStats(),
-            fetch("http://localhost:8000/api/schedule/recent")
-              .then((response) => {
-                if (!response.ok) {
-                  throw new Error("Schedule request failed");
-                }
-
-                return response.json();
-              }),
-          ]);
+  await Promise.all([
+    getStats(),
+    getRecentSchedule(),
+  ]);
 
         setStats(statsData);
         setSchedule(scheduleData.schedule);
@@ -394,13 +370,13 @@ export default function Dashboard() {
 
                 </div>
 
-               <button
+               <Link
+  to="/replanning"
   className="replan-button"
-  onClick={handleReplan}
 >
   <RefreshCw size={18} />
   Replan Schedule
-</button>
+</Link>
                   
 
               </div>

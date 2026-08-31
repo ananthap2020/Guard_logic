@@ -1,9 +1,7 @@
-const API_URL = "http://localhost:8000";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 export async function getStats() {
-  const response = await fetch(
-    `${API_URL}/api/stats`
-  );
+  const response = await fetch(`${API_URL}/api/stats`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch stats");
@@ -12,17 +10,23 @@ export async function getStats() {
   return response.json();
 }
 
+export async function getRecentSchedule() {
+  const response = await fetch(`${API_URL}/api/schedule/recent`);
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch recent schedule");
+  }
+
+  return response.json();
+}
 export async function replanSchedule(data) {
-  const response = await fetch(
-    "http://localhost:8000/api/replan",
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    }
-  );
+  const response = await fetch(`${API_URL}/api/replan`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
 
   if (!response.ok) {
     const error = await response.json();
@@ -33,9 +37,7 @@ export async function replanSchedule(data) {
 }
 
 export async function getSchedule() {
-  const response = await fetch(
-    `${API_URL}/api/schedule`
-  );
+  const response = await fetch(`${API_URL}/api/schedule`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch schedule");
@@ -44,11 +46,8 @@ export async function getSchedule() {
   return response.json();
 }
 
-
 export async function getCompanies() {
-  const response = await fetch(
-    `${API_URL}/api/companies`
-  );
+  const response = await fetch(`${API_URL}/api/companies`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch companies");
@@ -57,11 +56,8 @@ export async function getCompanies() {
   return response.json();
 }
 
-
 export async function getStudents() {
-  const response = await fetch(
-    `${API_URL}/api/students`
-  );
+  const response = await fetch(`${API_URL}/api/students`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch students");
@@ -70,11 +66,8 @@ export async function getStudents() {
   return response.json();
 }
 
-
 export async function getRooms() {
-  const response = await fetch(
-    `${API_URL}/api/rooms`
-  );
+  const response = await fetch(`${API_URL}/api/rooms`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch rooms");
@@ -83,16 +76,11 @@ export async function getRooms() {
   return response.json();
 }
 
-
 export async function getReplanResult() {
-  const response = await fetch(
-    `${API_URL}/api/replan/result`
-  );
+  const response = await fetch(`${API_URL}/api/replan/result`);
 
   if (!response.ok) {
-    throw new Error(
-      "Failed to fetch replan result"
-    );
+    throw new Error("Failed to fetch replan result");
   }
 
   return response.json();

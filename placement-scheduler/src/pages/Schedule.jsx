@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import {
-  CalendarDays,
   Search,
   RefreshCw,
 } from "lucide-react";
+import { getSchedule } from "../services/api";
 
 export default function Schedule() {
   const [schedule, setSchedule] = useState([]);
@@ -12,31 +12,23 @@ export default function Schedule() {
   const [error, setError] = useState("");
 
   const loadSchedule = async () => {
-    try {
-      setLoading(true);
-      setError("");
+  try {
+    setLoading(true);
+    setError("");
 
-      const response = await fetch(
-        "http://localhost:8000/api/schedule"
-      );
+    const data = await getSchedule();
 
-      if (!response.ok) {
-        throw new Error("Failed to load schedule");
-      }
-
-      const data = await response.json();
-
-      setSchedule(data.schedule || []);
-
-    } catch (err) {
-      console.error(err);
-      setError("Unable to load schedule");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+    setSchedule(data.schedule || []);
+  } catch (err) {
+    console.error(err);
+    setError("Unable to load schedule");
+  } finally {
+    setLoading(false);
+  }
+};
   useEffect(() => {
+    // Initial data load is intentionally triggered once on mount.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadSchedule();
   }, []);
 
