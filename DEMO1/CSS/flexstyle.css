@@ -1,0 +1,31 @@
+* {
+    padding: 0px;
+    margin: 0px;
+}
+.container {
+    width: 500px;
+    height: 700px;
+    border: 3px solid black;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap-reverse;
+    align-content: space-around;
+}
+.container div {
+    height: 100px;
+    width: 100px;
+    background-color: red;
+    margin: 10px;
+    padding: 10px;
+    text-align: center;
+    font-size: 30px;
+}
+.container #div1{
+    align-self: flex-start;
+}
+.container #div2{
+    align-self: center;
+}
+.container #div3{
+    align-self: flex-end;
+}

@@ -85,6 +85,16 @@ def load_json(file_path):
         return json.load(file)
 
 
+def update_active_schedule(schedule_data):
+    """
+    Update the active schedule file with new schedule data.
+    This is called after a successful replan to make the replanned schedule
+    the active schedule returned by /api/schedule.
+    """
+    with open(SCHEDULE_FILE, "w") as file:
+        json.dump(schedule_data, file, indent=2)
+
+
 # ============================================================
 # ROOT
 # ============================================================
@@ -348,6 +358,11 @@ def replan(request: ReplanRequest):
             )
 
         save_result(result)
+
+        # Update the active schedule with the replanned schedule
+        # This ensures /api/schedule returns the new replanned schedule
+        if "schedule" in result:
+            update_active_schedule(result)
 
         return {
             "success": True,

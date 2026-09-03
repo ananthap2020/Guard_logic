@@ -1,0 +1,144 @@
+<html>
+    <head>
+        <title>Form</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>HTML Form with All Form Tags & Input Types</h1>
+        <fieldset>
+            <legend>Basic Inputs</legend>
+            <label>Text:</label>
+            <input type="text">
+            <br><br>
+            <label>Password:</label>
+            <input type="password">
+            <br><br>
+            <label>Email:</label>
+            <input type="email">
+            <br><br>
+            <label>Number:</label>
+            <input type="number">
+            <br><br>
+            <label>Telephone:</label>
+            <input type="tel">
+            <br><br>
+            <label>URL:</label>
+            <input type="url">
+            <br><br>
+            <label>Search:</label>
+            <input type="search">
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Date and Time</legend>
+            <label>Date:</label>
+            <input type="date">
+            <br><br>
+            <label>Time:</label>
+            <input type="time">
+            <br><br>
+            <label>Month:</label>
+            <input type="month">
+            <br><br>
+            <label>Week:</label>
+            <input type="week">
+            <br><br>
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Selection Controls</legend>
+            <label>Gender:</label>
+            <select>
+                <input type="radio" name="gender" value="male">Male
+                <input type="radio" name="gender" value="female">Female
+                <input type="radio" name="gender" value="other">Other
+            </select>
+            <br><br>
+            <label>Skills:</label>
+            <select>
+                <input type="checkbox" name="skills" value="html">HTML
+                <input type="checkbox" name="skills" value="css">CSS
+                <input type="checkbox" name="skills" value="javascript">JavaScript
+            </select>
+            <br><br>
+            <label>Range:</label>
+            <input type="range" min="0" max="100">
+            <br><br>
+            <label>Color:</label>
+            <input type="color">
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>File Upload</legend>
+            <label>Upload File:</label>
+            <input type="file">
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Comments</legend>
+            <label>Address:</label>
+            <br>
+           <textarea rows="4" cols="30"></textarea>
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Select Options</legend>
+            <label>Country:</label>
+            <select>
+                <option value="India">India</option>
+                <option value="usa">United States</option>
+                <option value="ca">Canada</option>
+                <option value="uk">United Kingdom</option>
+            </select>
+            <br><br>
+            <label>Multiple Select:</label>
+            <select multiple>
+                <option value="html">HTML</option>
+                <option value="css">CSS</option>
+                <option value="javascript">JavaScript</option>
+                <option value="python">Python</option>
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Datalist Example</legend>
+            <label>Choose a browser:</label>
+            <input list="browsers">
+            <datalist id="browsers">
+                <option value="Chrome">
+                <option value="Firefox">
+                <option value="Safari">
+                <option value="Edge">
+            </datalist>
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Progress and Meter</legend>
+            <label>Progress</label>
+            <progress value="70" max="100"></progress>
+            <br><br>
+            <label>Meter:</label>
+            <meter value="50" min="0" max="100"></meter>
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Output Example</legend>
+            <form oninput="result.value" = parseInt(num1.value || 0) + parseInt(num2,value || 0)">
+            <input type="number" id="num1" value="10" style="width: 80px;">
+            +
+            <input type="number" id="num2" value="20" style="width: 80px;">
+            =
+            <output name="result" for="num1 num2">30</output>
+            </form> 
+        </fieldset>
+        <br><br>
+        <fieldset>
+            <legend>Buttons</legend>
+            <input type="submit" value="Submit">
+            <input type="reset" value="Reset">
+            <button type="button">Click Me</button>
+            <input type="button" value="Normal Button">
+            <input type="button" value="Submit Button">
+        </fieldset>
+    </body>
+</html>

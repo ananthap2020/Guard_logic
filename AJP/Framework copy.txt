@@ -1,0 +1,119 @@
+Framework :
+
+- It is a collection of classes of predefined code that allows the developers to add them to their own to solve a problem.
+
+- It provides the required functionality to build and deploy an application.
+
+Hibernate :
+
+- It is a Java framework that simplifies the development of java applications to interact with database.
+- 2001 by gavin king
+- Open source, light weight, ORM tool(Object relation mapping)
+
+
+ORM TOOl : Simplifies the data creation, data manipulation and data access. It is a programming technique that maps the object to the data stored in the database.
+
+- The ORM tool internally uses the JDBC API to interact with the database.
+
+
+Advantage of hibernate over JDBC
+
+1. Hibernate is database independent whereas JDBC is database dependent.
+-> Hibernate makes use of HQL
+-> Hibernate query language is the object oriented version of SQL.
+-> It generates the database independent queries so no need to write database specific queries.
+
+2. Hibernate never throws checked exceptions. So, Hibernate is an exception free framework where JDBC throws checked exception.
+
+3. Hibernate does not create a connection object each time. It maintains a connection pool(contains object of connection).
+   whereas in JDBC for each connection requested each time a new connection object will be created.
+
+4. The performance of hibernate framework is fast because cache is internally used in hibernate framework.
+whereas JDBC is not having cache.
+
+5 Hibernate framework provides the facility to create the tables of the database automatically. So there is no need to  create tables in the database manually but in JDBC table should be created manually
+
+6 Fetching data from multiples tables is easy in hibernate framework. not in JDBC.
+
+
+
+Is Hibernate a replacement of JDBC?
+
+- No, Hibernate is not a replacement of JDBC because all the others API's Made of JDBC only, to connect with database.
+
+
+
+
+In hibernate How data will be stored?
+
+- In hibernate data will be stored in the form of an object, whereas in JDBC data will be stored in the form of values. So, each time in JDBC conversion will happen leads to performances problems.
+
+Dependencies --> we can add any number of jar files.
+
+Maven --> project building tool ( it will provide the structure or skeleton of any project)
+--> medium application and large scale application.
+
+What are the simple hibernate application requirements?
+
+STEP 1 : POJO class --> Plain old java object, 
+It is an ordinary java object, not bound by any special restriction other than those forced by the java language specifications and not requiring any class path.
+
+-> POJO's are used for increasing the readability and re - usability of a program.
+
+
+STEP 2 : Mapping File --> Mapping file is the heart of hibernate application 
+--> Every ORM tool needs this mapping, mapping is the mechanism of placing an objects properties into column of a table
+
+Step 3: Hibernate configuration --> 
+1. DTD --> The dTD in the hibernate chart is a good way to  know what are the attributes that can be included and the expected name for the tag.
+
+<hibernate configuration> -->It contains the set of configuration settings related to database and other related parameters 
+
+1.DB configuration
+2.dialect configuration -->the dialect specifies the type of database used in hibernate so that hibernate generates appropriate types of sql statements.
+
+DAO class--> Data access object class
+ Step1: Create configuration object :
+ Configuration is a class which is present in org.hibernate.cfg package. It activates the hibernate framework.
+- It reads both configuration file and mapping file both using configure method.
+- It checks whether the configure file is syntactically correct or not, If the configuration file is not valid then it will show an exception for us. IF IT VALID THEN IT CRERATES A META DATA in memory and returns the meta-data(data over data is known as metadata) to the object to represent the config file.
+
+Step 2: Session Factory:
+Session Factory is an interface which is present in org.hibernate package and it used to create session object.
+It is immutable and thread safe in nature.
+Buildsessionfactory method gathers the metadata which is in the configuration object.
+From configuration object it takes the JDBC information and creates a JDBC connection.
+
+Step 3: Session:
+Session is an interface which is present in the org.hibernate package.
+- Session object is created based on the session factory object.
+- It opens the connection or a session with database software through hibernate framework.
+- It is lightweight object and it is not thread safe.
+- Session objects are used to perform CRUD operations.
+
+Step 4: Transaction:
+- Transaction objects are used whenever we perform any operation based upon that operation there is some changes in the database.
+- Transaction object is used to give instructions to the database to make the changes that happen because of operation as a permanent by using commit() method.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

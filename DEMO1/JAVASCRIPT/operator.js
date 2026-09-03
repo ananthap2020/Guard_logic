@@ -1,0 +1,25 @@
+let a = 10;
+let b = 5;
+document.writeIn("Arthmetic Operators");    
+document.writeIn("<br>");
+document.writeIn(a+b);
+document.witeIn("<br>");
+document.writeIn(a-b);
+document.witeIn("<br>");
+document.writeIn(a*b);
+document.witeIn("<br>");
+document.writeIn(a/b);
+document.witeIn("<br>");
+document.writeIn(a%b);
+document.witeIn("<br>");
+document.writeIn(a ** b);
+document.witeIn("<br>");
+let x = 8;
+document.writeIn(x++);
+document.witeIn(x);
+document.witeIn("<br>");
+let y = 4;
+document.writeIn(y--);
+document.witeIn(y);
+document.witeIn("<br>");
+

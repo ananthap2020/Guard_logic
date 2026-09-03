@@ -1,0 +1,33 @@
+<html>
+    <head>
+        <title>Form</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <h1>form</h1>
+
+        <form>
+            <label for="Un">Username</label>
+            <input id="Un" type="text" placeholder="your name here ....." name="username">
+            <br>
+            <br>
+            <button type="submit">Submit</button>
+            <button type="reset">cancel</button>
+            <label>name</label>
+            <input type="search">
+            <input type="week">
+            <input type="image" src="../shaz.png" alt="submit" width="100px" height="100px">
+            <input type="hidden" name="name">
+        </form>
+        <form>
+        <label type="text">Password</label> <input type="text" id="password" pattern="^[A-Za-z\d@$!%*?&#]{8,}$" name="psw">
+        <input type="text" id="name" pattern="^\d{3}-\d{3}-\d{4}$" name="usn">
+        <label type="text">Password2</label>
+        <input type="text" id="password" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)[A-Za-z\d]{8,}$">
+        <label>Email</label>
+        <input type="text" id="email" pattern="^[?=.*[a-zA-Z0-9._%+\-]+@[a-zA-Z]+\.[a-zA-Z]{2,}$" required>
+        <button type="submit">Submit</button>
+        </form>
+    </body>
+</html>

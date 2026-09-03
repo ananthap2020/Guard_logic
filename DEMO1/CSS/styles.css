@@ -1,0 +1,40 @@
+body {
+    font-style: italic;
+}
+* {
+    font-style: italic;
+    background-color: aquamarine;
+}
+p {
+    color: blue;
+}
+h1 {
+    text-decoration: underline;
+}
+#underline {
+    text-decoration: underline;
+}
+#ul {
+    text-decoration: underline;
+}
+.red {
+    text-decoration: underline;
+}
+.ugc{
+    color: brown;
+}
+hr {
+    background-color: red;
+    height: 5px;
+    width: 50%;
+}
+.p, h4 {
+    color: green;
+    font-size: 20px;
+
+}
+.h3 ~ h3 {
+    color: orange;
+}   
+
+/*

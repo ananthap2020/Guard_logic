@@ -1,0 +1,15 @@
+name = input("Enter your name: ")
+print(f"{name} is a python programmer") # f means 
+age = int(input("Enter age"))
+print(f"Surya age is {age}")
+num1 = int(input("Enter num1"))
+num2 = int(input("Enter num2"))
+res = num1 + num2
+print(f"The sum is {res}")
+l = float(input("Enter length"))
+b = float(input("Enter breadth"))
+area = float(l * b)
+print(f"The are is {area}")
+stu = bool(input("Enter the value"))
+stu2 = bool(input("Enter the value"))
+print(f"Result is {stu}")
